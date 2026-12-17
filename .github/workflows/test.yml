@@ -41,7 +41,7 @@ jobs:
           retention-days: 14
 
       - uses: ./.github/actions/notify-teams
-        if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        if: failure() && github.event_name == 'push' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
         with:
           webhook_url: ${{ secrets.MS_TEAMS_WEBHOOK_URL }}
           status: ${{ job.status }}
